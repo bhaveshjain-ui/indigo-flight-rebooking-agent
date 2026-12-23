@@ -21,8 +21,10 @@
 | Three wrong tries end the call (prompt v6) | The assignment says transfer after two. We chose a third try, then the IndiGo helpline, so unverified callers do not take up staff time. |
 | Transfer only after verification (prompt v6) | Staff get callers with a real booking. Emergencies and a booking system failure are the only exceptions. |
 | Four messages with no progress end the call (prompt v6) | Repeated "I am sad" and "talk to me" kept a call open with no end. The agent still comforts first. |
+| Wait longer for the caller (prompt v7) | On a voice call the agent spoke in every pause while the caller spelled the PNR. We accept slightly slower replies so callers can finish. |
 
 ## Known limits
+- After 5 seconds of silence Bolna plays a fixed line that offers to repeat the question. It cannot repeat the exact question by itself.
 - Bolna does not hang up on a reply that follows a lookup. After three wrong tries the call closes on the next message or after 20 seconds of silence.
 - Callback times are only noted. Nothing places the call automatically.
 - The prompt enforces the consent rules. The API does not.

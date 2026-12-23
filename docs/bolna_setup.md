@@ -13,8 +13,9 @@ These are the values in the live agent. Rate shown by Bolna: $0.04 per minute.
 | Languages | Transcriber | sarvam saaras:v4 for both languages. Keywords: IndiGo, PNR, refund, rebook and common surnames |
 | Languages | Voice | ElevenLabs Eleven v4 Turbo, "Kanika - Friendly, Inviting and Smooth" for both languages, buffer 40 |
 | Engine | Words before interrupt | 2 |
-| Engine | Linear delay | 300 ms (Bolna default) |
-| Engine | Endpointing | 400 ms, because callers pause while spelling a PNR |
+| Engine | Linear delay | 1000 ms. Gives callers time to finish; adds some delay to replies |
+| Engine | User online detection | After 5 seconds of silence: "Sorry, I didn't hear you. Shall I repeat my question?" Same line in Hindi |
+| Engine | Endpointing | 400 ms. Bolna says this does not apply to saaras:v4, which detects the end of a turn itself |
 | Engine | Hang up after silence | 20 seconds |
 | Engine | Maximum call length | 420 seconds. The API default of 90 would cut calls off |
 | Extractions | Callback, model GPT 6 Luna | `Callback time`, free text: the day and time in the passenger's words, "declined" or "none" |

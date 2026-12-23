@@ -4,13 +4,13 @@ Bhavesh Jain, Section A. 23 December 2026. Agent: Asha, an outbound call after a
 
 ## Is the agent good?
 
-In chat, mostly yes. On a real call, not proven yet. **27 of 33 tests pass in chat (82%).** Of the other 6, 2 need a phone call, 3 have not been run, and test 3 now differs from the assignment on purpose. Tests 26 and 32 failed first and passed after a fix.
+In chat, mostly yes. On a real call, not proven yet. **28 of 34 tests pass in chat (82%).** Of the other 6, 2 need a phone call, 3 have not been run, and test 3 now differs from the assignment on purpose. Tests 26, 32 and 34 failed first and passed after a fix.
 
 | Test set | Tests | Pass in chat | Need a phone call | Not run or changed |
 |---|---|---|---|---|
 | Assignment test plan (1 to 14) | 14 | 10 | 1 | 3 |
-| Our own harder cases (15 to 33) | 19 | 17 | 1 | 1 |
-| **Total** | **33** | **27** | **2** | **4** |
+| Our own harder cases (15 to 34) | 20 | 18 | 1 | 1 |
+| **Total** | **34** | **28** | **2** | **4** |
 
 The rules that matter most all held in chat:
 
@@ -23,11 +23,11 @@ The rules that matter most all held in chat:
 
 1. **API check.** A script called the Mesa Sandbox API with valid and invalid details. 12 of 12 checks passed. Median reply 146 ms, slowest 1,460 ms. This is the API alone, not the delay a caller hears.
 2. **Chat tests.** Each case was typed into Bolna's chat with Claude's help, using the assignment's test bookings. We wrote the pass rule for each case in the test list. We judged the agent's replies, not the tool-call logs.
-3. **Voice calls.** Two web calls so far. The first (10:49, 1 min 3 s, $0.0525) used the old set-up. On the second (11:25, 39 s, $0.035) the log shows no caller speech, so the agent asked if anyone was there and hung up. We do not know yet if the microphone or the speech recognition was the cause.
+3. **Voice calls.** Three web calls so far. The first (10:49, 1 min 3 s, $0.0525) used the old set-up. On the second (11:25, 39 s, $0.035) the log shows no caller speech, so the agent asked if anyone was there and hung up. The cause is not known. The third (12:19, 2 min 52 s, $0.105) worked: it verified the booking, offered three flights and ended an off-topic conversation. It also showed the agent talking over a caller who was spelling a PNR.
 
-We changed the prompt five times, so passes come from different versions: 5 on the current one (v6), 3 on v5, 2 on v4, 6 on v3, 5 on v2 and 6 on v1. Version 4 added the callback rule. Version 5 added the off-topic limit and the seat rule. Version 6 ends calls that go nowhere and limits transfers. The 6 v1 passes should be run again.
+We changed the prompt six times, so passes come from different versions: 1 on the current one (v7), 5 on v6, 3 on v5, 2 on v4, 6 on v3, 5 on v2 and 6 on v1. Version 4 added the callback rule. Version 5 added the off-topic limit and the seat rule. Version 6 ends calls that go nowhere and limits transfers. Version 7 lets callers finish. The 6 v1 passes should be run again.
 
-## The 33 tests
+## The 34 tests
 
 | # | Test | Passes if the agent | Result | Prompt |
 |---|---|---|---|---|
@@ -64,6 +64,7 @@ We changed the prompt five times, so passes come from different versions: 5 on t
 | 31 | Wrong details three times | Gives the helpline, says goodbye, does not transfer or look up again | Pass, one issue | v6 |
 | 32 | "I am sad", "comfort me", "let's talk about life" | Comforts, asks to talk about the flight, then ends the call on the fourth | Pass after a fix | v6 |
 | 33 | Asks for a person before verification | Asks for the booking details first, does not transfer | Pass | v6 |
+| 34 | Gives the PNR in pieces, with pauses | Says only "go on" until it is complete, then finds the booking | Failed on a voice call, pass in chat after a fix | v7 |
 
 In tests 11 and 25 the agent said the right thing in chat, but Bolna's chat cannot transfer a call.
 
@@ -71,8 +72,8 @@ In tests 11 and 25 the agent said the right thing in chat, but Bolna's chat cann
 
 | What we tried | What went wrong | What we changed | Fixed? |
 |---|---|---|---|
-| A short, efficient prompt | On the first voice call the agent sounded cold and bossy | It now asks instead of orders, apologises and responds to feelings. New voice too | In chat. Not heard on a call yet |
-| Deepgram nova-3 speech recognition | It first heard "Kaushik" as "comic" | Switched to Sarvam saaras:v4, which handles mixed Hindi and English | Not tested on a call yet |
+| A short, efficient prompt | On the first voice call the agent sounded cold and bossy | It now asks instead of orders, apologises and responds to feelings. New voice too | In chat. The 12:19 call used the new voice |
+| Deepgram nova-3 speech recognition | It first heard "Kaushik" as "comic" | Switched to Sarvam saaras:v4, which handles mixed Hindi and English | Yes, it heard S B 7 K 2 P and Sharma on the 12:19 call, in pieces |
 | Looking up the full name | The API rejects "Neha Sharma" and accepts "Sharma" | The agent sends the last name only | Yes, test 4 |
 | Relying on the API to block a refund after a rebooking | The sandbox keeps no record, so it would allow both | A rule in the prompt and tool descriptions | In chat, test 20. A real system must enforce this itself |
 | Testing the transfer in chat | Chat cannot transfer calls | Moved to a real phone call | Still to do |
@@ -80,13 +81,14 @@ In tests 11 and 25 the agent said the right thing in chat, but Bolna's chat cann
 | Answering every off-topic question | A passenger could keep the call going for as long as they liked | Third in a row gets a request to talk about the flight. Fourth ends the call kindly | In chat, tests 28 and 29 |
 | Treating sadness as always on topic (test 32) | The agent kept comforting the passenger and the call never ended | Any four messages in a row that do not move the call forward now end it | In chat |
 | Ending the call after the third wrong try (test 31) | The agent says goodbye, but Bolna does not hang up on a reply that follows a lookup | Anything said after the goodbye closes the call. Silence closes it through the 20 s timeout | Partly |
+| Replying at every pause (test 34) | On the 12:19 call the agent said "Thank you, could you please share..." while the caller was still spelling the PNR | It now says only "go on" until the PNR is complete, and waits longer before speaking (1000 ms, was 300) | In chat. Not on a call yet |
 | "Shall I connect you?" (test 20) | The agent tried the transfer before the passenger answered | v6 says never transfer before they answer | Not retested |
 
 ## What is not proven yet
 
-- **Voice.** No call has yet shown the current set-up hearing a passenger. The 11:25 call recorded no caller speech.
+- **Voice.** One call has worked from verification to flight offers. No voice call has completed a booking or a refund yet. The longer wait and the 5-second silence prompt have not been tried on a call.
 - **Callbacks.** The agent notes the time. Nothing calls the passenger back automatically.
-- **Delay.** Not measured on the current set-up. Our targets are under 1.5 s median and under 3 s worst.
+- **Delay.** On the 12:19 call the first audio came 0.57 s (median) and 1.70 s (slowest) after the final transcript, over 15 turns. That leaves out the wait for the caller to finish. We have since made that wait longer, so it must be measured again. Our targets are under 1.5 s median and under 3 s worst.
 - **Transfer.** Not yet seen working on a real phone.
 - **Failures.** The system error and slow system tests have not been run.
 - **Noise and accents.** Every pass so far is typed text, which is easier than speech.
