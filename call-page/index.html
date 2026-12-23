@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Talk to Asha: flight rebooking demo</title>
+<style>
+  body{margin:0;background:#fcfbf7;color:#12141c;font:17px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:48px 20px 160px}
+  h1{font-size:32px;line-height:1.2;margin:0 0 12px}
+  h2{font-size:19px;margin:32px 0 8px}
+  .box{background:#e9eefa;padding:16px 20px;border-radius:8px}
+  .pnr{font-size:22px;font-weight:700;letter-spacing:.08em}
+  li{margin:6px 0}
+  small{color:#5d6272}
+</style>
+</head>
+<body>
+<main>
+  <h1>Talk to Asha</h1>
+  <p>Asha is an AI voice assistant. She calls passengers whose flight is cancelled and helps them take a new flight or a refund, in English or Hindi.</p>
+  <h2>How to start</h2>
+  <ol>
+    <li>Click the call button at the bottom of this page.</li>
+    <li>Allow the microphone when your browser asks.</li>
+    <li>Let Asha finish her greeting, then speak.</li>
+  </ol>
+  <h2>Use this test booking</h2>
+  <div class="box">
+    <div class="pnr">S B 7 K 2 P</div>
+    <div>Last name: <strong>Sharma</strong></div>
+  </div>
+  <h2>Things to try</h2>
+  <ul>
+    <li>Pick a flight and say yes to book it.</li>
+    <li>Turn down every flight and ask for a refund.</li>
+    <li>Switch to Hindi.</li>
+  </ul>
+  <p><small>Student project for a MESA assessment. Not an official IndiGo service. All bookings are made-up test data. Please do not share real personal details. Calls are recorded for testing.</small></p>
+</main>
+<bolna-widget
+  agent-id="d58d3bbc-0219-44ae-af0f-16d7e580a5ec"
+  public-key="pk_35ed29371c1075228629321cef5df5a4"
+  variant="pill">
+</bolna-widget>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>
