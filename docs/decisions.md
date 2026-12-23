@@ -18,8 +18,12 @@
 | Callback rule (prompt v4) | A passenger who said "good night" got a goodbye with nothing settled. The agent now asks once for a better time and reads it back. The Callback time extraction stores it with the call. |
 | Off-topic limit (prompt v5) | Three off-topic messages in a row bring a request to talk about the flight. A fourth ends the call kindly. Any message about the flight resets the count. |
 | No seat selection on the call (prompt v5) | The API assigns the seat. Asha never offers a choice and only reads out the assigned seat after booking, as the assignment asks. |
+| Three wrong tries end the call (prompt v6) | The assignment says transfer after two. We chose a third try, then the IndiGo helpline, so unverified callers do not take up staff time. |
+| Transfer only after verification (prompt v6) | Staff get callers with a real booking. Emergencies and a booking system failure are the only exceptions. |
+| Four messages with no progress end the call (prompt v6) | Repeated "I am sad" and "talk to me" kept a call open with no end. The agent still comforts first. |
 
 ## Known limits
+- Bolna does not hang up on a reply that follows a lookup. After three wrong tries the call closes on the next message or after 20 seconds of silence.
 - Callback times are only noted. Nothing places the call automatically.
 - The prompt enforces the consent rules. The API does not.
 - get_alternative_flights, rebook_flight and refund_booking check only the PNR, not the last name.

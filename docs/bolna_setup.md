@@ -21,5 +21,5 @@ These are the values in the live agent. Rate shown by Bolna: $0.04 per minute.
 | Tools | Custom functions | The 4 files in `local/` |
 | Tools | Transfer Call | See below |
 
-Transfer Call description: "Call this when the passenger asks for a human or agrees to speak to a colleague, or when get_booking has returned BOOKING_NOT_FOUND twice. Call no other tool after it."
+Transfer Call description: "Call this only after get_booking has succeeded and the passenger has asked for a person or said yes to speaking to a colleague. Two exceptions without verification: a medical or safety emergency, or the booking system is not working. Never call it because the PNR or last name was wrong, for small talk, or for seat choice. Call no other tool after it."
 Pre-tool message: "Please stay on the line. I am connecting you to a colleague."

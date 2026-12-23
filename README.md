@@ -14,7 +14,7 @@ flowchart LR
   L --> F[get_alternative_flights] --> A
   L -->|clear yes| R[rebook_flight] --> A
   L -->|all declined + clear yes| X[refund_booking] --> A
-  L -->|asks for a human, or verify fails twice| H[Transfer Call to a human]
+  L -->|verified and asks for a human, or an emergency| H[Transfer Call to a human]
 ```
 
 ## What is here
@@ -24,7 +24,7 @@ flowchart LR
 | `prompt/` | Welcome message, system prompt, hangup prompt |
 | `tools/` | Tool JSON with a placeholder key |
 | `evals/EVALS.md` | Evals: results, what did not work, what is not proven yet |
-| `evals/eval_set.csv` | 30 test cases and their results |
+| `evals/eval_set.csv` | 33 test cases and their results |
 | `evals/voice_calls.md` | Voice call log |
 | `scripts/` | Tool JSON generator and API contract check |
 | `docs/` | Bolna setup and decision log |
