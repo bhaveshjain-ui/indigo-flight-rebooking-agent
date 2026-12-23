@@ -23,7 +23,9 @@ flowchart LR
 |---|---|
 | `prompt/` | Welcome message, system prompt, hangup prompt |
 | `tools/` | Tool JSON with a placeholder key |
-| `evals/eval_set.csv` | 20 test cases and their results |
+| `evals/EVALS.md` | Evals: results, what did not work, what is not proven yet |
+| `evals/eval_set.csv` | 25 test cases and their results |
+| `evals/voice_calls.md` | Voice call log |
 | `scripts/` | Tool JSON generator and API contract check |
 | `docs/` | Bolna setup and decision log |
 
