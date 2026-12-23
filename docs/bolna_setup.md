@@ -16,11 +16,11 @@ These are the values in the live agent. Rate shown by Bolna: $0.04 per minute.
 | Engine | Linear delay | 1500 ms. Gives callers time to finish; adds some delay to replies |
 | Engine | User online detection | After 5 seconds of silence: "Sorry, I didn't hear you. Shall I repeat my question?" Same line in Hindi |
 | Engine | Endpointing | 400 ms. Bolna says this does not apply to saaras:v4, which detects the end of a turn itself |
-| Engine | Hang up after silence | 20 seconds |
+| Engine | Hang up after silence | 12 seconds |
 | Engine | Maximum call length | 420 seconds. The API default of 90 would cut calls off |
 | Extractions | Callback, model GPT 6 Luna | `Callback time`, free text: the day and time in the passenger's words, "declined" or "none" |
 | Tools | Custom functions | The 4 files in `local/` |
 | Tools | Transfer Call | See below |
 
-Transfer Call description: "Call this only after get_booking has succeeded and the passenger has asked for a person or said yes to speaking to a colleague. Two exceptions without verification: a medical or safety emergency, or the booking system is not working. Never call it because the PNR or last name was wrong, for small talk, or for seat choice. Call no other tool after it."
+Transfer Call description: "Call this only in a medical or safety emergency, after telling the passenger to call 112. Never call it because the passenger asks for a person, complains, gives wrong details or needs more help. In those cases say the support team will reach out and end the call. Call no other tool after it."
 Pre-tool message: "Please stay on the line. I am connecting you to a colleague."

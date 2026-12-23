@@ -19,15 +19,16 @@
 | Off-topic limit (prompt v5) | Three off-topic messages in a row bring a request to talk about the flight. A fourth ends the call kindly. Any message about the flight resets the count. |
 | No seat selection on the call (prompt v5) | The API assigns the seat. Asha never offers a choice and only reads out the assigned seat after booking, as the assignment asks. |
 | Three wrong tries end the call (prompt v6) | The assignment says transfer after two. We chose a third try, then the IndiGo helpline, so unverified callers do not take up staff time. |
-| Transfer only after verification (prompt v6) | Staff get callers with a real booking. Emergencies and a booking system failure are the only exceptions. |
+| Support-team goodbye instead of a handover (prompt v10) | If a passenger asks for a person, or the agent cannot solve the issue, it says the support team will reach out and ends the call. The assignment expects a transfer here, so this is a deliberate change. Only emergencies are transferred. |
 | Four messages with no progress end the call (prompt v6) | Repeated "I am sad" and "talk to me" kept a call open with no end. The agent still comforts first. |
 | Wait longer for the caller (prompt v7) | On a voice call the agent spoke in every pause while the caller spelled the PNR. We accept slightly slower replies so callers can finish. |
 | Read back a PNR given in pieces (prompt v8) | Speech recognition can write the digit 2 as "to". A quick check stops a wrong lookup. A PNR given clearly in one go skips it. |
 | Ask before giving flight options (prompt v8) | Passengers get a moment to take in the bad news. If they say no, the agent offers a refund. |
 
 ## Known limits
+- Nothing alerts a support team yet. A pilot must add a ticket or message when the agent promises a follow-up.
 - After 5 seconds of silence Bolna plays a fixed line that offers to repeat the question. It cannot repeat the exact question by itself.
-- Bolna does not hang up on a reply that follows a lookup. After three wrong tries the call closes on the next message or after 20 seconds of silence.
+- Bolna does not hang up on a reply that follows a lookup. After three wrong tries the call closes on the next message or after 12 seconds of silence.
 - Callback times are only noted. Nothing places the call automatically.
 - The prompt enforces the consent rules. The API does not. On one voice call a refund went through without a clear yes. The prompt is now stricter, but a real system should also check consent in code.
 - get_alternative_flights, rebook_flight and refund_booking check only the PNR, not the last name.

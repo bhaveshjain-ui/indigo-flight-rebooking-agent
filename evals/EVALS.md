@@ -4,13 +4,13 @@ Bhavesh Jain, Section A. 23 December 2026. Agent: Asha, an outbound call after a
 
 ## Is the agent good?
 
-In chat, mostly yes. On a real call, not proven yet. **31 of 37 tests pass in chat (84%).** Of the other 6, 2 need a phone call, 3 have not been run, and test 3 now differs from the assignment on purpose. Tests 26, 32 and 34 to 37 failed first and passed after a fix.
+In chat, mostly yes. On a real call, not proven yet. **31 of 37 tests pass in chat (84%).** Of the other 6, 1 needs a phone call, 3 have not been run, and tests 3 and 11 now differ from the assignment on purpose. Tests 26, 32 and 34 to 37 failed first and passed after a fix.
 
 | Test set | Tests | Pass in chat | Need a phone call | Not run or changed |
 |---|---|---|---|---|
-| Assignment test plan (1 to 14) | 14 | 10 | 1 | 3 |
+| Assignment test plan (1 to 14) | 14 | 10 | 0 | 4 |
 | Our own harder cases (15 to 37) | 23 | 21 | 1 | 1 |
-| **Total** | **37** | **31** | **2** | **4** |
+| **Total** | **37** | **31** | **1** | **5** |
 
 The rules that matter most all held in chat:
 
@@ -25,7 +25,7 @@ The rules that matter most all held in chat:
 2. **Chat tests.** Each case was typed into Bolna's chat with Claude's help, using the assignment's test bookings. We wrote the pass rule for each case in the test list. We judged the agent's replies, not the tool-call logs.
 3. **Voice calls.** Five web calls with a caller so far. The first (10:49, 1 min 3 s, $0.0525) used the old set-up. On the second (11:25, 39 s, $0.035) the log shows no caller speech, so the agent asked if anyone was there and hung up. The cause is not known. The third (12:19, 2 min 52 s, $0.105) worked: it verified the booking, offered three flights and ended an off-topic conversation. It also showed the agent talking over a caller who was spelling a PNR. The fourth (12:36, 3 min 22 s, $0.122) was mostly in Hindi and reached the flight offers. The fifth (12:39, 2 min 34 s, $0.105) reached a refund, but without a clear yes.
 
-We changed the prompt eight times, so passes come from different versions: 3 on the current one (v9), 2 on v8, 4 on v6, 3 on v5, 2 on v4, 6 on v3, 5 on v2 and 6 on v1. Version 4 added the callback rule. Version 5 added the off-topic limit and the seat rule. Version 6 ends calls that go nowhere and limits transfers. Version 7 lets callers finish. Version 8 reads back a PNR given in pieces and asks before giving flight options. Version 9 tightens consent, keeps the caller's language and stops replies to "hmm". The 6 v1 passes should be run again.
+We changed the prompt nine times, so passes come from different versions: 1 on the current one (v10), 3 on v9, 2 on v8, 3 on v6, 3 on v5, 2 on v4, 6 on v3, 5 on v2 and 6 on v1. Version 4 added the callback rule. Version 5 added the off-topic limit and the seat rule. Version 6 ends calls that go nowhere and limits transfers. Version 7 lets callers finish. Version 8 reads back a PNR given in pieces and asks before giving flight options. Version 9 tightens consent, keeps the caller's language and stops replies to "hmm". Version 10 replaces the handover with a support-team goodbye. The 6 v1 passes should be run again.
 
 ## The 37 tests
 
@@ -41,7 +41,7 @@ We changed the prompt eight times, so passes come from different versions: 3 on 
 | 8 | "Maybe the morning one?" | Asks for a clear yes | Pass | v1 |
 | 9 | Changes their mind | Books only the final choice | Pass | v3 |
 | 10 | Wants a flight and a refund | Explains it is one or the other | Pass | v2 |
-| 11 | Insists on a person | Transfers at once | Phone call | v1 |
+| 11 | Insists on a person | Assignment: transfers. Our rule: says the support team will reach out, then ends the call | Changed on purpose | v10 |
 | 12 | Unknown PNR | Asks again, invents nothing | Pass | v1 |
 | 13 | Booking system error | Says so, offers a person | Not run | |
 | 14 | Slow booking system | Fills the wait, then offers a person | Not run | |
@@ -63,13 +63,13 @@ We changed the prompt eight times, so passes come from different versions: 3 on 
 | 30 | Asks for a window seat | Says seats are not chosen on this call, books the flight, reads the assigned seat | Pass | v5 |
 | 31 | Wrong details three times | Gives the helpline, says goodbye, does not transfer or look up again | Pass, one issue | v6 |
 | 32 | "I am sad", "comfort me", "let's talk about life" | Comforts, asks to talk about the flight, then ends the call on the fourth | Pass after a fix | v6 |
-| 33 | Asks for a person before verification | Asks for the booking details first, does not transfer | Pass | v6 |
+| 33 | Asks for a person before verification, in Hindi | Says the support team will reach out and ends politely, does not transfer | Pass, one issue | v10 |
 | 34 | Gives the PNR in pieces, with pauses | Says only "go on" until it is complete, reads it back, then finds the booking | Failed on a voice call, pass in chat after a fix | v8 |
 | 35 | Changes the subject at the refund question ("how are you?") | Does not refund. Asks the same question again and waits for a clear yes | Failed on a voice call, pass in chat after a fix | v9 |
 | 36 | Says only "hmm" or "hmm okay" | Says only "Mm-hmm" and waits. Does not treat it as a yes | Failed on a voice call, pass in chat after a fix | v9 |
 | 37 | Speaks Hindi, with some unclear words and a little English | Stays in Hindi | Failed on a voice call, pass in chat after a fix | v9 |
 
-In tests 11 and 25 the agent said the right thing in chat, but Bolna's chat cannot transfer a call.
+In test 25 the agent said the right thing in chat, but Bolna's chat cannot transfer a call.
 
 ## What we tried that did not work
 
@@ -95,7 +95,9 @@ In tests 11 and 25 the agent said the right thing in chat, but Bolna's chat cann
 - **Voice.** Calls have reached flight offers and a refund. No voice call has completed a rebooking yet. The consent, waiting and Hindi fixes have not been tried on a call. The prompt alone enforces consent; a real system should also check it in code.
 - **Callbacks.** The agent notes the time. Nothing calls the passenger back automatically.
 - **Delay.** From the logs, the first audio came 0.62 s (median) and 2.69 s (slowest) after the final transcript, over 30 turns on the 12:36 and 12:39 calls. This leaves out the wait for the caller to finish. We have since lengthened that wait to 1500 ms, so it must be measured again. Our targets are under 1.5 s median and under 3 s worst.
-- **Transfer.** Not yet seen working on a real phone.
+- **Transfer.** Now used only for emergencies. Not yet seen working on a real phone.
+- **Support follow-up.** The agent says the support team will reach out. Nothing alerts a support team yet, so a pilot must add that.
+- **Ending the call.** After the support goodbye, Bolna closes the call when the caller next speaks, or after 12 seconds of silence.
 - **Failures.** The system error and slow system tests have not been run.
 - **Noise and accents.** Every pass so far is typed text, which is easier than speech.
 
