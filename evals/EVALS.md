@@ -23,7 +23,7 @@ The rules that matter most all held in chat:
 
 1. **API check.** A script called the Mesa Sandbox API with valid and invalid details. 12 of 12 checks passed. Median reply 146 ms, slowest 1,460 ms. This is the API alone, not the delay a caller hears.
 2. **Chat tests.** Each case was typed into Bolna's chat with Claude's help, using the assignment's test bookings. We wrote the pass rule for each case in the test list. We judged the agent's replies, not the tool-call logs.
-3. **Voice calls.** Five web calls with a caller so far. The first (10:49, 1 min 3 s, $0.0525) used the old set-up. On the second (11:25, 39 s, $0.035) the log shows no caller speech, so the agent asked if anyone was there and hung up. The cause is not known. The third (12:19, 2 min 52 s, $0.105) worked: it verified the booking, offered three flights and ended an off-topic conversation. It also showed the agent talking over a caller who was spelling a PNR. The fourth (12:36, 3 min 22 s, $0.122) was mostly in Hindi and reached the flight offers. The fifth (12:39, 2 min 34 s, $0.105) reached a refund, but without a clear yes.
+3. **Voice calls.** Seven web calls with a caller so far. The first (10:49, 1 min 3 s, $0.0525) used the old set-up. On the second (11:25, 39 s, $0.035) the log shows no caller speech, so the agent asked if anyone was there and hung up. The cause is not known. The third (12:19, 2 min 52 s, $0.105) worked: it verified the booking, offered three flights and ended an off-topic conversation. It also showed the agent talking over a caller who was spelling a PNR. The fourth (12:36, 3 min 22 s, $0.122) was mostly in Hindi and reached the flight offers. The fifth (12:39, 2 min 34 s, $0.105) reached a refund, but without a clear yes. The sixth and seventh came through the public call page on the current settings. The sixth (13:11, 58 s, $0.035) took a callback time and ended itself. The seventh (13:12, 5 min 20 s, $0.1925) **completed a rebooking**: 6E 453, seat 14C, after a clear yes, in Hindi and English. The agent ended both calls.
 
 We changed the prompt nine times, so passes come from different versions: 1 on the current one (v10), 3 on v9, 2 on v8, 3 on v6, 3 on v5, 2 on v4, 6 on v3, 5 on v2 and 6 on v1. Version 4 added the callback rule. Version 5 added the off-topic limit and the seat rule. Version 6 ends calls that go nowhere and limits transfers. Version 7 lets callers finish. Version 8 reads back a PNR given in pieces and asks before giving flight options. Version 9 tightens consent, keeps the caller's language and stops replies to "hmm". Version 10 replaces the handover with a support-team goodbye. The 6 v1 passes should be run again.
 
@@ -92,13 +92,13 @@ In test 25 the agent said the right thing in chat, but Bolna's chat cannot trans
 
 ## What is not proven yet
 
-- **Voice.** Calls have reached flight offers and a refund. No voice call has completed a rebooking yet. The consent, waiting and Hindi fixes have not been tried on a call. The prompt alone enforces consent; a real system should also check it in code.
+- **Voice.** One voice call has completed a rebooking. That is one call, not a pattern. No voice call has completed a refund after a clear yes. On the 13:12 call the caller needed about a minute and a half to get the PNR across, and the agent missed "K to P" once until its silence prompt, 6.5 s later. The prompt alone enforces consent; a real system should also check it in code.
 - **Callbacks.** The agent notes the time. Nothing calls the passenger back automatically.
-- **Delay.** From the logs, the first audio came 0.62 s (median) and 2.69 s (slowest) after the final transcript, over 30 turns on the 12:36 and 12:39 calls. This leaves out the wait for the caller to finish. We have since lengthened that wait to 1500 ms, so it must be measured again. Our targets are under 1.5 s median and under 3 s worst.
+- **Delay.** From the logs, the first audio came 0.68 s (median) and 1.55 s (slowest) after the final transcript, over 35 answered turns on the 13:11 and 13:12 calls. This leaves out the wait for the caller to finish, now set to 1500 ms, and one missed turn where the silence prompt came after 6.5 s. The two calls before that gave 0.62 s and 2.69 s over 30 turns. Our targets are under 1.5 s median and under 3 s worst.
 - **Transfer.** Now used only for emergencies. Not yet seen working on a real phone.
 - **Support follow-up.** The agent says the support team will reach out. Nothing alerts a support team yet, so a pilot must add that.
-- **Ending the call.** After the support goodbye, Bolna closes the call when the caller next speaks, or after 12 seconds of silence.
+- **Ending the call.** After the support goodbye, Bolna closes the call when the caller next speaks, or after 12 seconds of silence. On the 13:12 call it stayed open about 20 seconds after the goodbye and asked "Shall I repeat my question?" once.
 - **Failures.** The system error and slow system tests have not been run.
-- **Noise and accents.** Every pass so far is typed text, which is easier than speech.
+- **Noise and accents.** The passes in the table are typed text, which is easier than speech.
 
 **Next, in this order:** a web call with SB7K2P, Sharma, including an interruption and some Hindi; a phone call that asks for a person; tests 13 and 14 on a copy of the agent; then the 6 v1 passes again.

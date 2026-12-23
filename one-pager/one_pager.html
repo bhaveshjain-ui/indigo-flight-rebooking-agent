@@ -16,9 +16,9 @@ th{background:#0d1a40;color:#fff;font-weight:600}.sub,.note{color:#555b6e}.note{
 <h2>Proof</h2>
 <table><tr><th>Measure</th><th>Result</th><th>Where it comes from</th></tr>
 <tr><td>Tests passed in chat</td><td><b>31 of 37</b></td><td>1 needs a phone call, 3 not run, 2 changed from the assignment on purpose</td></tr>
-<tr><td>Reply time, median</td><td><b>0.62 s</b></td><td rowspan="2">30 turns on 2 web calls, from final transcript to first audio. Leaves out the wait for the caller to finish. Measured before that wait was made longer</td></tr>
-<tr><td>Reply time, slowest</td><td><b>2.7 s</b></td></tr>
-<tr><td>Bolna cost per call</td><td><b>$0.11</b></td><td>Average of the 3 longest web calls, about 3 minutes each ($0.04 a minute)</td></tr></table>
+<tr><td>Reply time, median</td><td><b>0.68 s</b></td><td rowspan="2">35 answered turns on the latest 2 web calls, from final transcript to first audio. Leaves out the 1.5 s wait for the caller to finish, and one missed turn (6.5 s)</td></tr>
+<tr><td>Reply time, slowest</td><td><b>1.6 s</b></td></tr>
+<tr><td>Bolna cost per call</td><td><b>$0.19</b></td><td>The voice call that completed a rebooking, 5 min 20 s (about $0.04 a minute)</td></tr></table>
 <h2>Business case (estimate, normal month)</h2>
 <table><tr><th>Item</th><th>Working</th><th>Amount</th></tr>
 <tr><td>Human calls avoided</td><td>70% of 36,700 calls × ₹95</td><td>₹24.4 lakh</td></tr>
@@ -30,7 +30,7 @@ th{background:#0d1a40;color:#fff;font-weight:600}.sub,.note{color:#555b6e}.note{
 <li>She talked over a caller who was spelling the PNR. She now waits longer and reads the PNR back.</li>
 <li>She once refused to speak Hindi. She now stays in the caller's language.</li></ul>
 <h2>Limits today</h2>
-<ul><li>No voice call has completed a rebooking yet. Correct bookings and refunds have been shown only in chat.</li>
+<ul><li>One voice call has completed a rebooking, from the public link. Refunds after a clear yes have been shown only in chat.</li>
 <li>She tells callers the support team will reach out, but nothing alerts a support team yet.</li>
 <li>Emergency transfer has not been tested on a real phone.</li></ul>
 <h2>Next step</h2>
