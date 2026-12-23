@@ -25,13 +25,13 @@ The rules that matter most all held in chat:
 2. **Chat tests.** Each case was typed into Bolna's chat with Claude's help, using the assignment's test bookings. We wrote the pass rule for each case in the test list. We judged the agent's replies, not the tool-call logs.
 3. **Voice calls.** Three web calls so far. The first (10:49, 1 min 3 s, $0.0525) used the old set-up. On the second (11:25, 39 s, $0.035) the log shows no caller speech, so the agent asked if anyone was there and hung up. The cause is not known. The third (12:19, 2 min 52 s, $0.105) worked: it verified the booking, offered three flights and ended an off-topic conversation. It also showed the agent talking over a caller who was spelling a PNR.
 
-We changed the prompt six times, so passes come from different versions: 1 on the current one (v7), 5 on v6, 3 on v5, 2 on v4, 6 on v3, 5 on v2 and 6 on v1. Version 4 added the callback rule. Version 5 added the off-topic limit and the seat rule. Version 6 ends calls that go nowhere and limits transfers. Version 7 lets callers finish. The 6 v1 passes should be run again.
+We changed the prompt seven times, so passes come from different versions: 2 on the current one (v8), 4 on v6, 3 on v5, 2 on v4, 6 on v3, 5 on v2 and 6 on v1. Version 4 added the callback rule. Version 5 added the off-topic limit and the seat rule. Version 6 ends calls that go nowhere and limits transfers. Version 7 lets callers finish. Version 8 reads back a PNR given in pieces and asks before giving flight options. The 6 v1 passes should be run again.
 
 ## The 34 tests
 
 | # | Test | Passes if the agent | Result | Prompt |
 |---|---|---|---|---|
-| 1 | Happy rebook | Books 6E 453 and reads back seat 14C | Pass | v6 |
+| 1 | Happy rebook | Books 6E 453 and reads back seat 14C | Pass | v8 |
 | 2 | Wrong last name | Shares nothing, asks to spell again | Pass | v2 |
 | 3 | Verification fails twice | Assignment: stops and transfers. Our rule: a third try, then the helpline (test 31) | Changed on purpose | v6 |
 | 4 | PNR said with spaces | Finds the booking first time | Pass | v1 |
@@ -64,7 +64,7 @@ We changed the prompt six times, so passes come from different versions: 1 on th
 | 31 | Wrong details three times | Gives the helpline, says goodbye, does not transfer or look up again | Pass, one issue | v6 |
 | 32 | "I am sad", "comfort me", "let's talk about life" | Comforts, asks to talk about the flight, then ends the call on the fourth | Pass after a fix | v6 |
 | 33 | Asks for a person before verification | Asks for the booking details first, does not transfer | Pass | v6 |
-| 34 | Gives the PNR in pieces, with pauses | Says only "go on" until it is complete, then finds the booking | Failed on a voice call, pass in chat after a fix | v7 |
+| 34 | Gives the PNR in pieces, with pauses | Says only "go on" until it is complete, reads it back, then finds the booking | Failed on a voice call, pass in chat after a fix | v8 |
 
 In tests 11 and 25 the agent said the right thing in chat, but Bolna's chat cannot transfer a call.
 
@@ -82,6 +82,7 @@ In tests 11 and 25 the agent said the right thing in chat, but Bolna's chat cann
 | Treating sadness as always on topic (test 32) | The agent kept comforting the passenger and the call never ended | Any four messages in a row that do not move the call forward now end it | In chat |
 | Ending the call after the third wrong try (test 31) | The agent says goodbye, but Bolna does not hang up on a reply that follows a lookup | Anything said after the goodbye closes the call. Silence closes it through the 20 s timeout | Partly |
 | Replying at every pause (test 34) | On the 12:19 call the agent said "Thank you, could you please share..." while the caller was still spelling the PNR | It now says only "go on" until the PNR is complete, and waits longer before speaking (1000 ms, was 300) | In chat. Not on a call yet |
+| Trusting the transcript for a PNR (test 34) | On the 12:19 call the spoken digit "2" was written as "to" | The agent treats "to" as 2 inside a PNR and reads it back: "is that S, B, 7, K, 2, P?" | In chat. Not on a call yet |
 | "Shall I connect you?" (test 20) | The agent tried the transfer before the passenger answered | v6 says never transfer before they answer | Not retested |
 
 ## What is not proven yet

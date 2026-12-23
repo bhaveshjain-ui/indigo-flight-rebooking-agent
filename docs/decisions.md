@@ -22,6 +22,8 @@
 | Transfer only after verification (prompt v6) | Staff get callers with a real booking. Emergencies and a booking system failure are the only exceptions. |
 | Four messages with no progress end the call (prompt v6) | Repeated "I am sad" and "talk to me" kept a call open with no end. The agent still comforts first. |
 | Wait longer for the caller (prompt v7) | On a voice call the agent spoke in every pause while the caller spelled the PNR. We accept slightly slower replies so callers can finish. |
+| Read back a PNR given in pieces (prompt v8) | Speech recognition can write the digit 2 as "to". A quick check stops a wrong lookup. A PNR given clearly in one go skips it. |
+| Ask before giving flight options (prompt v8) | Passengers get a moment to take in the bad news. If they say no, the agent offers a refund. |
 
 ## Known limits
 - After 5 seconds of silence Bolna plays a fixed line that offers to repeat the question. It cannot repeat the exact question by itself.
