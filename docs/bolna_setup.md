@@ -17,6 +17,7 @@ These are the values in the live agent. Rate shown by Bolna: $0.04 per minute.
 | Engine | Endpointing | 400 ms, because callers pause while spelling a PNR |
 | Engine | Hang up after silence | 20 seconds |
 | Engine | Maximum call length | 420 seconds. The API default of 90 would cut calls off |
+| Extractions | Callback, model GPT 6 Luna | `Callback time`, free text: the day and time in the passenger's words, "declined" or "none" |
 | Tools | Custom functions | The 4 files in `local/` |
 | Tools | Transfer Call | See below |
 

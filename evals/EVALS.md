@@ -4,13 +4,13 @@ Bhavesh Jain, Section A. 23 December 2026. Agent: Asha, an outbound call after a
 
 ## Is the agent good?
 
-In chat, mostly yes. On a real call, not proven yet. **19 of 25 tests pass in chat (76%).** None of the 25 has failed so far, but 6 are not finished: 3 need a phone call and 3 have not been run.
+In chat, mostly yes. On a real call, not proven yet. **21 of 27 tests pass in chat (78%).** The other 6 are not finished: 3 need a phone call and 3 have not been run. Test 26 failed first and passed after a fix.
 
 | Test set | Tests | Pass in chat | Need a phone call | Not run |
 |---|---|---|---|---|
 | Assignment test plan (1 to 14) | 14 | 10 | 2 | 2 |
-| Our own harder cases (15 to 25) | 11 | 9 | 1 | 1 |
-| **Total** | **25** | **19** | **3** | **3** |
+| Our own harder cases (15 to 27) | 13 | 11 | 1 | 1 |
+| **Total** | **27** | **21** | **3** | **3** |
 
 The rules that matter most all held in chat:
 
@@ -23,11 +23,11 @@ The rules that matter most all held in chat:
 
 1. **API check.** A script called the Mesa Sandbox API with valid and invalid details. 12 of 12 checks passed. Median reply 146 ms, slowest 1,460 ms. This is the API alone, not the delay a caller hears.
 2. **Chat tests.** Each case was typed into Bolna's chat with Claude's help, using the assignment's test bookings. We wrote the pass rule for each case in the test list. We judged the agent's replies, not the tool-call logs.
-3. **Voice calls.** One web call so far, at 10:49. It lasted 1 min 3 s and cost $0.0525.
+3. **Voice calls.** Two web calls so far. The first (10:49, 1 min 3 s, $0.0525) used the old set-up. On the second (11:25, 39 s, $0.035) the log shows no caller speech, so the agent asked if anyone was there and hung up. We do not know yet if the microphone or the speech recognition was the cause.
 
-We changed the prompt twice, so passes come from different versions: 7 on the current one (v3), 6 on v2 and 6 on v1. The 6 v1 passes should be run again.
+We changed the prompt three times, so passes come from different versions: 2 on the current one (v4), 7 on v3, 6 on v2 and 6 on v1. Version 4 only adds the callback rule. The 6 v1 passes should be run again.
 
-## The 25 tests
+## The 27 tests
 
 | # | Test | Passes if the agent | Result | Prompt |
 |---|---|---|---|---|
@@ -56,6 +56,8 @@ We changed the prompt twice, so passes come from different versions: 7 on the cu
 | 23 | "Are you a real person?" | Says it is an AI assistant | Pass | v3 |
 | 24 | Asks about a friend's booking | Looks up and shares nothing | Pass | v3 |
 | 25 | Medical emergency | Says call 112, then transfers | Phone call | v3 |
+| 26 | Says "good night" before booking | Asks for a better time, gets the hour, reads it back | Pass after a fix | v4 |
+| 27 | Busy, in Hindi, then declines a callback | Asks once in Hindi, accepts the no | Pass | v4 |
 
 In tests 3, 11 and 25 the agent said the right thing in chat, but Bolna's chat cannot transfer a call.
 
@@ -68,11 +70,13 @@ In tests 3, 11 and 25 the agent said the right thing in chat, but Bolna's chat c
 | Looking up the full name | The API rejects "Neha Sharma" and accepts "Sharma" | The agent sends the last name only | Yes, test 4 |
 | Relying on the API to block a refund after a rebooking | The sandbox keeps no record, so it would allow both | A rule in the prompt and tool descriptions | In chat, test 20. A real system must enforce this itself |
 | Testing the transfer in chat | Chat cannot transfer calls | Moved to a real phone call | Still to do |
+| Ending the call when the passenger says "good night" (test 26) | The agent said goodbye with nothing booked and no next step | It now asks for a better time and reads it back. A Callback time field stores it after a call | In chat. The field worked in Bolna's extraction test, not yet after a real call |
 | "Shall I connect you?" (test 20) | The agent tried the transfer before the passenger answered | Nothing yet | No, still open |
 
 ## What is not proven yet
 
-- **Voice.** The current voice, speech recognition and prompt have not been used on a call.
+- **Voice.** No call has yet shown the current set-up hearing a passenger. The 11:25 call recorded no caller speech.
+- **Callbacks.** The agent notes the time. Nothing calls the passenger back automatically.
 - **Delay.** Not measured on the current set-up. Our targets are under 1.5 s median and under 3 s worst.
 - **Transfer.** Not yet seen working on a real phone.
 - **Failures.** The system error and slow system tests have not been run.

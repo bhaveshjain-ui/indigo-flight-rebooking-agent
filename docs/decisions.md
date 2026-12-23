@@ -15,7 +15,9 @@
 | Hindi added, one voice for both languages | Passengers may prefer Hindi. One voice means Asha does not change person mid-call. |
 | Sarvam transcriber, not deepgram nova-3 | nova-3 heard "Kaushik" as "comic". Bolna's docs recommend Sarvam for Indian accents and mixed Hindi-English. |
 | Four safety rules added (prompt v3) | Asha says she is an AI, sends emergencies to 112, uses only the verified PNR, and names the flight and PNR before a refund. |
+| Callback rule (prompt v4) | A passenger who said "good night" got a goodbye with nothing settled. The agent now asks once for a better time and reads it back. The Callback time extraction stores it with the call. |
 
 ## Known limits
+- Callback times are only noted. Nothing places the call automatically.
 - The prompt enforces the consent rules. The API does not.
 - get_alternative_flights, rebook_flight and refund_booking check only the PNR, not the last name.
