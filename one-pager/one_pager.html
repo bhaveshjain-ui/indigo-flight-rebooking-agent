@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>One-pager: IndiGo flight rebooking voice agent</title>
+<style>
+@page{size:A4;margin:12mm 14mm}
+body{font:10pt/1.38 "Segoe UI",Arial,sans-serif;color:#12141c;margin:0 auto;max-width:182mm}
+h1{font-size:18pt;margin:0 0 1mm;line-height:1.2}h2{font-size:11.5pt;color:#264fc4;margin:3.6mm 0 1mm}
+p{margin:0 0 1.5mm}ul{margin:0;padding-left:5mm}li{margin:.6mm 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:1mm 2mm;border-bottom:1px solid #cdd7f0;vertical-align:top}td:first-child,td:nth-child(2) b{white-space:nowrap}
+th{background:#0d1a40;color:#fff;font-weight:600}.sub,.note{color:#555b6e}.note{font-size:8.8pt;margin-top:1mm}a{color:#264fc4}
+</style></head><body>
+<h1>Asha: a voice agent for cancelled IndiGo flights</h1>
+<p class="sub">Bhavesh Jain, 23 December 2026. Student project with made-up bookings, not an official IndiGo service.</p>
+<p>Asha calls a passenger whose flight is cancelled, checks the PNR and last name, explains what happened, and offers up to three flights. She rebooks or raises a refund only after a clear yes. She speaks English and Hindi.</p>
+<p><b>Try it:</b> <a href="https://bhaveshjain-ui.github.io/indigo-flight-rebooking-agent/call-page/">bhaveshjain-ui.github.io/indigo-flight-rebooking-agent/call-page/</a> (PNR SB7K2P, last name Sharma)</p>
+<h2>How it is built</h2>
+<p>Bolna runs the call. Sarvam saaras:v4 turns speech into text, OpenAI gpt-6-luna decides what to say, and ElevenLabs speaks. Four tools call the Mesa Sandbox API: find booking, find flights, rebook and refund.</p>
+<h2>Proof</h2>
+<table><tr><th>Measure</th><th>Result</th><th>Where it comes from</th></tr>
+<tr><td>Tests passed in chat</td><td><b>31 of 37</b></td><td>1 needs a phone call, 3 not run, 2 changed from the assignment on purpose</td></tr>
+<tr><td>Reply time, median</td><td><b>0.62 s</b></td><td rowspan="2">30 turns on 2 web calls, from final transcript to first audio. Leaves out the wait for the caller to finish. Measured before that wait was made longer</td></tr>
+<tr><td>Reply time, slowest</td><td><b>2.7 s</b></td></tr>
+<tr><td>Bolna cost per call</td><td><b>$0.11</b></td><td>Average of the 3 longest web calls, about 3 minutes each ($0.04 a minute)</td></tr></table>
+<h2>Business case (estimate, normal month)</h2>
+<table><tr><th>Item</th><th>Working</th><th>Amount</th></tr>
+<tr><td>Human calls avoided</td><td>70% of 36,700 calls × ₹95</td><td>₹24.4 lakh</td></tr>
+<tr><td>AI answers every call first</td><td>36,700 calls × 5 min × ₹5.52</td><td>− ₹10.1 lakh</td></tr>
+<tr><td><b>Net saving</b></td><td>Range ₹5.3 to ₹23.3 lakh, before GST and running costs</td><td><b>₹14.3 lakh</b></td></tr></table>
+<p class="note">Assumes one five-minute call per passenger and 70% finished by AI, which is not yet proven. If set-up costs ₹10 lakh, it pays back in about 3 weeks, or 8 at the low end. Human cost: Caller Digital, midpoint. AI rate: bolna.ai/pricing.</p>
+<h2>What did not work, and what changed</h2>
+<ul><li>On one voice call she raised a refund without a clear yes. She now needs a yes to that exact question. This passes in chat.</li>
+<li>She talked over a caller who was spelling the PNR. She now waits longer and reads the PNR back.</li>
+<li>She once refused to speak Hindi. She now stays in the caller's language.</li></ul>
+<h2>Limits today</h2>
+<ul><li>No voice call has completed a rebooking yet. Correct bookings and refunds have been shown only in chat.</li>
+<li>She tells callers the support team will reach out, but nothing alerts a support team yet.</li>
+<li>Emergency transfer has not been tested on a real phone.</li></ul>
+<h2>Next step</h2>
+<p>A four-week pilot: replay 100 anonymised calls, let IndiGo staff try to break it, then call passengers on one route with people on standby. Go ahead only if 70% end the call with a new flight or refund, with no wrong promises.</p>
+<p class="note">In this folder: <b>prompt/</b>, <b>tools/</b> (tool JSON, key removed) and <b>test-log/</b> (evals and voice calls). Repository: <a href="https://github.com/bhaveshjain-ui/indigo-flight-rebooking-agent">github.com/bhaveshjain-ui/indigo-flight-rebooking-agent</a></p>
+</body></html>

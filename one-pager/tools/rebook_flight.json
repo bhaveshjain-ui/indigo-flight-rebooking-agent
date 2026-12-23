@@ -1,0 +1,36 @@
+{
+  "name": "rebook_flight",
+  "description": "Call this only after you named one exact flight, asked to book it, and the passenger said a clear yes. Never after 'maybe'. Never if refund_booking or rebook_flight already succeeded on this call.",
+  "pre_call_message": {
+    "en": "Of course. Just a moment while I request that seat for you.",
+    "hi": "ज़रूर। एक पल दीजिए, मैं आपके लिए यह seat request कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "Same verified PNR as in get_booking."
+      },
+      "option_id": {
+        "type": "string",
+        "description": "option_id of the confirmed flight, for example OPT-1."
+      }
+    },
+    "required": [
+      "pnr",
+      "option_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "pnr": "%(pnr)s",
+      "option_id": "%(option_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/rebook",
+    "api_token": "Bearer <MESA_API_KEY>",
+    "headers": {}
+  }
+}

@@ -14,7 +14,7 @@ flowchart LR
   L --> F[get_alternative_flights] --> A
   L -->|clear yes| R[rebook_flight] --> A
   L -->|all declined + clear yes| X[refund_booking] --> A
-  L -->|asks for a human, or cannot be solved| S[Support team will reach out, goodbye]
+  L -->|asks for a human, or cannot be solved| U[Support team will reach out, goodbye]
   L -->|emergency| H[Say call 112, then Transfer Call]
 ```
 

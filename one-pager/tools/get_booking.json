@@ -1,0 +1,36 @@
+{
+  "name": "get_booking",
+  "description": "Call this first, as soon as the passenger has given both PNR and last name. It verifies them. Share no booking details before it succeeds. On BOOKING_NOT_FOUND ask them to spell both again, once only.",
+  "pre_call_message": {
+    "en": "Thank you so much. Just a moment while I look that up for you.",
+    "hi": "बहुत धन्यवाद। एक पल दीजिए, मैं आपकी booking देख रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "6-character PNR in capitals, no spaces, for example SB7K2P."
+      },
+      "last_name": {
+        "type": "string",
+        "description": "Surname only, for example Sharma. No first name or title."
+      }
+    },
+    "required": [
+      "pnr",
+      "last_name"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "pnr": "%(pnr)s",
+      "last_name": "%(last_name)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/bookings",
+    "api_token": "Bearer <MESA_API_KEY>",
+    "headers": {}
+  }
+}
