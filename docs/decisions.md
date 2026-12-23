@@ -14,6 +14,7 @@
 | Warmer prompt after the first voice call | The caller found the agent cold. It now asks instead of orders, says why it needs the PNR, and responds to feelings first. Verification and consent rules did not change. |
 | Hindi added, one voice for both languages | Passengers may prefer Hindi. One voice means Asha does not change person mid-call. |
 | Sarvam transcriber, not deepgram nova-3 | nova-3 heard "Kaushik" as "comic". Bolna's docs recommend Sarvam for Indian accents and mixed Hindi-English. |
+| Four safety rules added (prompt v3) | Asha says she is an AI, sends emergencies to 112, uses only the verified PNR, and names the flight and PNR before a refund. |
 
 ## Known limits
 - The prompt enforces the consent rules. The API does not.
