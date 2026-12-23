@@ -10,10 +10,10 @@ These are the values in the live agent. Rate shown by Bolna: $0.04 per minute.
 | Intelligence | Model | openai gpt-6-luna, low verbosity, low reasoning effort, 250 tokens per reply |
 | Languages | Languages | English (default) and Hindi. Switches when requested or auto detected |
 | Languages | Hand-in line | English: "Of course, let's continue in English." Hindi: "जी ज़रूर, हम हिंदी में बात करते हैं।" |
-| Languages | Transcriber | sarvam saaras:v4 for both languages. Keywords: IndiGo, PNR, refund, rebook and common surnames |
+| Languages | Transcriber | sarvam saaras:v4 for both languages. Keywords: IndiGo, PNR, refund, rebook and common surnames. Context hint: callers slowly spell a six-character PNR |
 | Languages | Voice | ElevenLabs Eleven v4 Turbo, "Kanika - Friendly, Inviting and Smooth" for both languages, buffer 40 |
 | Engine | Words before interrupt | 2 |
-| Engine | Linear delay | 1000 ms. Gives callers time to finish; adds some delay to replies |
+| Engine | Linear delay | 1500 ms. Gives callers time to finish; adds some delay to replies |
 | Engine | User online detection | After 5 seconds of silence: "Sorry, I didn't hear you. Shall I repeat my question?" Same line in Hindi |
 | Engine | Endpointing | 400 ms. Bolna says this does not apply to saaras:v4, which detects the end of a turn itself |
 | Engine | Hang up after silence | 20 seconds |

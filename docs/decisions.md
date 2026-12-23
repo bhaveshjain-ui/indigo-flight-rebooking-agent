@@ -29,5 +29,5 @@
 - After 5 seconds of silence Bolna plays a fixed line that offers to repeat the question. It cannot repeat the exact question by itself.
 - Bolna does not hang up on a reply that follows a lookup. After three wrong tries the call closes on the next message or after 20 seconds of silence.
 - Callback times are only noted. Nothing places the call automatically.
-- The prompt enforces the consent rules. The API does not.
+- The prompt enforces the consent rules. The API does not. On one voice call a refund went through without a clear yes. The prompt is now stricter, but a real system should also check consent in code.
 - get_alternative_flights, rebook_flight and refund_booking check only the PNR, not the last name.
