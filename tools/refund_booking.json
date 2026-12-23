@@ -1,7 +1,10 @@
 {
   "name": "refund_booking",
   "description": "Call this only after the passenger declined every available flight and said a clear yes to a full refund. Never if rebook_flight or refund_booking already succeeded on this call.",
-  "pre_call_message": "Understood. One moment while I raise your refund.",
+  "pre_call_message": {
+    "en": "Of course, I understand. Just a moment while I request your refund.",
+    "hi": "जी, मैं समझती हूँ। एक पल दीजिए, मैं आपका refund request कर रही हूँ।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

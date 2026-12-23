@@ -1,7 +1,10 @@
 {
   "name": "get_alternative_flights",
   "description": "Call this only after get_booking succeeded and status is cancelled. Offer only options with seats_left above 0.",
-  "pre_call_message": "Let me look for other flights for you.",
+  "pre_call_message": {
+    "en": "Let me see which other flights I can find for you.",
+    "hi": "मैं आपके लिए दूसरी flights देख रही हूँ।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

@@ -1,7 +1,10 @@
 {
   "name": "get_booking",
   "description": "Call this first, as soon as the passenger has given both PNR and last name. It verifies them. Share no booking details before it succeeds. On BOOKING_NOT_FOUND ask them to spell both again, once only.",
-  "pre_call_message": "Thank you. One moment while I check your booking.",
+  "pre_call_message": {
+    "en": "Thank you so much. Just a moment while I look that up for you.",
+    "hi": "बहुत धन्यवाद। एक पल दीजिए, मैं आपकी booking देख रही हूँ।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

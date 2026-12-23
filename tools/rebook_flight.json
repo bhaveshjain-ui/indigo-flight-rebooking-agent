@@ -1,7 +1,10 @@
 {
   "name": "rebook_flight",
   "description": "Call this only after you named one exact flight, asked to book it, and the passenger said a clear yes. Never after 'maybe'. Never if refund_booking or rebook_flight already succeeded on this call.",
-  "pre_call_message": "Thank you. One moment while I request that seat.",
+  "pre_call_message": {
+    "en": "Of course. Just a moment while I request that seat for you.",
+    "hi": "ज़रूर। एक पल दीजिए, मैं आपके लिए यह seat request कर रही हूँ।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

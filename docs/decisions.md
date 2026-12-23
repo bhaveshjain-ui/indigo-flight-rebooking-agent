@@ -11,6 +11,9 @@
 | No promise of a text or email | The sandbox has no notify endpoint for this problem (checked in its OpenAPI list on 23 Dec 2026). |
 | gpt-6-luna, not gpt-4.1-mini | Bolna retires gpt-4.1-mini on 31 Dec 2026. gpt-6-luna is on the $0.04 per minute rate, against $0.06 for gpt-4.1-mini. |
 | The default hangup prompt was replaced | It ended calls when the goal "appears" achieved without confirmation, which could cut off the read-back. |
+| Warmer prompt after the first voice call | The caller found the agent cold. It now asks instead of orders, says why it needs the PNR, and responds to feelings first. Verification and consent rules did not change. |
+| Hindi added, one voice for both languages | Passengers may prefer Hindi. One voice means Asha does not change person mid-call. |
+| Sarvam transcriber, not deepgram nova-3 | nova-3 heard "Kaushik" as "comic". Bolna's docs recommend Sarvam for Indian accents and mixed Hindi-English. |
 
 ## Known limits
 - The prompt enforces the consent rules. The API does not.
