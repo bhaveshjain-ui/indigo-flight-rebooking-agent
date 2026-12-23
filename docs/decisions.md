@@ -9,6 +9,8 @@
 | Filler lines changed from the starter JSON | "I am moving you to that flight now" is untrue if the API then returns 409. "One moment while I request that seat" is always true. |
 | Writes are not retried after an unclear failure | A blind retry could book or refund twice. |
 | No promise of a text or email | The sandbox has no notify endpoint for this problem (checked in its OpenAPI list on 23 Dec 2026). |
+| gpt-6-luna, not gpt-4.1-mini | Bolna retires gpt-4.1-mini on 31 Dec 2026. gpt-6-luna is on the $0.04 per minute rate, against $0.06 for gpt-4.1-mini. |
+| The default hangup prompt was replaced | It ended calls when the goal "appears" achieved without confirmation, which could cut off the read-back. |
 
 ## Known limits
 - The prompt enforces the consent rules. The API does not.
