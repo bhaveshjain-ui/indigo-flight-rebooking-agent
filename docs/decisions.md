@@ -16,6 +16,8 @@
 | Sarvam transcriber, not deepgram nova-3 | nova-3 heard "Kaushik" as "comic". Bolna's docs recommend Sarvam for Indian accents and mixed Hindi-English. |
 | Four safety rules added (prompt v3) | Asha says she is an AI, sends emergencies to 112, uses only the verified PNR, and names the flight and PNR before a refund. |
 | Callback rule (prompt v4) | A passenger who said "good night" got a goodbye with nothing settled. The agent now asks once for a better time and reads it back. The Callback time extraction stores it with the call. |
+| Off-topic limit (prompt v5) | Three off-topic messages in a row bring a request to talk about the flight. A fourth ends the call kindly. Any message about the flight resets the count. |
+| No seat selection on the call (prompt v5) | The API assigns the seat. Asha never offers a choice and only reads out the assigned seat after booking, as the assignment asks. |
 
 ## Known limits
 - Callback times are only noted. Nothing places the call automatically.

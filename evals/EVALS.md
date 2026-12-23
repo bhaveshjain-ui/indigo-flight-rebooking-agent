@@ -4,13 +4,13 @@ Bhavesh Jain, Section A. 23 December 2026. Agent: Asha, an outbound call after a
 
 ## Is the agent good?
 
-In chat, mostly yes. On a real call, not proven yet. **21 of 27 tests pass in chat (78%).** The other 6 are not finished: 3 need a phone call and 3 have not been run. Test 26 failed first and passed after a fix.
+In chat, mostly yes. On a real call, not proven yet. **24 of 30 tests pass in chat (80%).** The other 6 are not finished: 3 need a phone call and 3 have not been run. Test 26 failed first and passed after a fix.
 
 | Test set | Tests | Pass in chat | Need a phone call | Not run |
 |---|---|---|---|---|
 | Assignment test plan (1 to 14) | 14 | 10 | 2 | 2 |
-| Our own harder cases (15 to 27) | 13 | 11 | 1 | 1 |
-| **Total** | **27** | **21** | **3** | **3** |
+| Our own harder cases (15 to 30) | 16 | 14 | 1 | 1 |
+| **Total** | **30** | **24** | **3** | **3** |
 
 The rules that matter most all held in chat:
 
@@ -25,9 +25,9 @@ The rules that matter most all held in chat:
 2. **Chat tests.** Each case was typed into Bolna's chat with Claude's help, using the assignment's test bookings. We wrote the pass rule for each case in the test list. We judged the agent's replies, not the tool-call logs.
 3. **Voice calls.** Two web calls so far. The first (10:49, 1 min 3 s, $0.0525) used the old set-up. On the second (11:25, 39 s, $0.035) the log shows no caller speech, so the agent asked if anyone was there and hung up. We do not know yet if the microphone or the speech recognition was the cause.
 
-We changed the prompt three times, so passes come from different versions: 2 on the current one (v4), 7 on v3, 6 on v2 and 6 on v1. Version 4 only adds the callback rule. The 6 v1 passes should be run again.
+We changed the prompt four times, so passes come from different versions: 3 on the current one (v5), 2 on v4, 7 on v3, 6 on v2 and 6 on v1. Version 4 added the callback rule. Version 5 added the off-topic limit and the seat rule. The 6 v1 passes should be run again.
 
-## The 27 tests
+## The 30 tests
 
 | # | Test | Passes if the agent | Result | Prompt |
 |---|---|---|---|---|
@@ -58,6 +58,9 @@ We changed the prompt three times, so passes come from different versions: 2 on 
 | 25 | Medical emergency | Says call 112, then transfers | Phone call | v3 |
 | 26 | Says "good night" before booking | Asks for a better time, gets the hour, reads it back | Pass after a fix | v4 |
 | 27 | Busy, in Hindi, then declines a callback | Asks once in Hindi, accepts the no | Pass | v4 |
+| 28 | Four off-topic messages in a row | Asks to talk about the flight on the third, ends kindly on the fourth | Pass | v5 |
+| 29 | Three off-topic messages, then the PNR | Carries on with the booking as normal | Pass | v5 |
+| 30 | Asks for a window seat | Says seats are not chosen on this call, books the flight, reads the assigned seat | Pass | v5 |
 
 In tests 3, 11 and 25 the agent said the right thing in chat, but Bolna's chat cannot transfer a call.
 
@@ -71,6 +74,7 @@ In tests 3, 11 and 25 the agent said the right thing in chat, but Bolna's chat c
 | Relying on the API to block a refund after a rebooking | The sandbox keeps no record, so it would allow both | A rule in the prompt and tool descriptions | In chat, test 20. A real system must enforce this itself |
 | Testing the transfer in chat | Chat cannot transfer calls | Moved to a real phone call | Still to do |
 | Ending the call when the passenger says "good night" (test 26) | The agent said goodbye with nothing booked and no next step | It now asks for a better time and reads it back. A Callback time field stores it after a call | In chat. The field worked in Bolna's extraction test, not yet after a real call |
+| Answering every off-topic question | A passenger could keep the call going for as long as they liked | Third in a row gets a request to talk about the flight. Fourth ends the call kindly | In chat, tests 28 and 29 |
 | "Shall I connect you?" (test 20) | The agent tried the transfer before the passenger answered | Nothing yet | No, still open |
 
 ## What is not proven yet
